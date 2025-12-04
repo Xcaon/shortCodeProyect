@@ -18,8 +18,8 @@ public class urlConverterController {
     @Autowired
     UrlConverterService urlConverterService;
 
-    @PostMapping("/create/{longUrl}")
-    public ResponseEntity<?> createShortUrl(@RequestBody String longUrl){
+    @PostMapping("/create")
+    public ResponseEntity<?> createShortUrl(@RequestBody  longUrl){
         
         return ResponseEntity.status(HttpStatus.CREATED).body(urlConverterService.saveUrl(longUrl));
 
