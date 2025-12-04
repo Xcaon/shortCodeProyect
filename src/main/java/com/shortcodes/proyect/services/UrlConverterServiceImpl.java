@@ -33,6 +33,29 @@ public class UrlConverterServiceImpl implements UrlConverterService {
 
     }
 
+    @Override
+    public String getUrlFromShortUrl(String shortURL) {
+        UrlConverter urlConverter = UrlConverterRepository.findFirstByShortURL(shortURL);
+        String originalUrl = urlConverter.getOriginalURL();
+        return originalUrl;
+    }
+
+    @Override
+  public UrlConverter updateShortURL(String shortURL) {
+        // Buscamos el objeto UrlConverter por su shortURL 
+        UrlConverter urlConverter = UrlConverterRepository.findFirstByShortURL(shortURL);
+        
+        if(urlConverter != null) {
+            UrlConverterRepository.delete(urlConverter);
+            saveUrl(urlConverter.getOriginalURL());
+        }
+
+        return urlConverter;
+
+  }
+
+
+
   private static final String BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
   private String encodeBase62(Long id) {
@@ -47,6 +70,17 @@ public class UrlConverterServiceImpl implements UrlConverterService {
         // al revés porque vamos metiendo el último dígito primero
         return sb.reverse().toString();
     }
+
+  @Override
+  public void delete(String shortURL) {
+    UrlConverter urlConverter = UrlConverterRepository.findFirstByShortURL(shortURL);
+    if(urlConverter != null) {
+        UrlConverterRepository.delete(urlConverter);
+    }
+        
+  }
+
+  
 
 
     
